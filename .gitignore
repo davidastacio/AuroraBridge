@@ -1,0 +1,6 @@
+data/
+cache/
+logs/
+runtime-temp/
+shader-replace/
+*.bak
