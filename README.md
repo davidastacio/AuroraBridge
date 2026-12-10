@@ -1,3 +1,8 @@
+# AuroraBridge v0.5.1
+
+Esta edición incorpora el núcleo oficial de VODKA v0.5.1 y conserva la configuración AuroraBridge probada en una RTX 3060 Ti: presupuesto de streaming de 3000 MiB, DLSS/Streamline, MFG Unlocker 2x, Reflex, precarga protegida de pipelines y tema del overlay. La primera ejecución desde v0.4.15 puede recompilar shaders una vez.
+
+> El perfil NVIDIA de 1024 MiB es específico del controlador. Aplícalo una vez con aurora-bridge.exe nvprofile.
 # AuroraBridge
 
 AuroraBridge es una variante experimental para Windows NVIDIA basada en el port upstream del proyecto. Su objetivo es mejorar la estabilidad de carga en equipos con recursos limitados, manteniendo el paquete limpio y separado de las partidas y cachés de desarrollo.
@@ -33,3 +38,4 @@ La primera ejecución puede generar una caché local en las carpetas `cache`, `d
 ## Créditos
 
 AuroraBridge conserva las licencias y créditos del proyecto upstream. Consulta `LICENSE`, `licenses`, `UPSTREAM-README.md` y `UPSTREAM-CHANGELOG.md`.
+
