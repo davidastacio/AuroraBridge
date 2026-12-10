@@ -1,41 +1,31 @@
-# AuroraBridge v0.5.1
+# AuroraBridge v0.5.2
 
-Esta edición incorpora el núcleo oficial de VODKA v0.5.1 y conserva la configuración AuroraBridge probada en una RTX 3060 Ti: presupuesto de streaming de 3000 MiB, DLSS/Streamline, MFG Unlocker 2x, Reflex, precarga protegida de pipelines y tema del overlay. La primera ejecución desde v0.4.15 puede recompilar shaders una vez.
+AuroraBridge es una distribución experimental para Windows NVIDIA enfocada en estabilidad, frame pacing y equipos con recursos limitados.
 
-> El perfil NVIDIA de 1024 MiB es específico del controlador. Aplícalo una vez con aurora-bridge.exe nvprofile.
-# AuroraBridge
+## Mejoras incluidas
 
-AuroraBridge es una variante experimental para Windows NVIDIA basada en el port upstream del proyecto. Su objetivo es mejorar la estabilidad de carga en equipos con recursos limitados, manteniendo el paquete limpio y separado de las partidas y cachés de desarrollo.
-
-## Mejoras de esta variante
-
-- Retención limitada de hasta 192 pipelines gráficos durante la primera entrada al mundo.
-- Pausa automática de esa retención cuando quedan menos de 2 GiB de RAM física disponible.
-- Registro de pipelines que provoquen esperas largas para poder prepararlos en la siguiente sesión.
-- Preparación de hasta 16 pipelines lentos, con protección de memoria.
+- Frame pacing mejorado para generación de frames DLSS.
+- Menos microtirones al usar límites de 30, 40 o 60 FPS.
+- Mejoras para audio, streaming, VRAM y compilación de pipelines.
+- Protección contra consumo excesivo de memoria durante la compilación.
+- Correcciones para objetos que desaparecen, parpadeos y reconstrucción de rayos.
+- Shaders de reemplazo actualizados.
+- DLSS, Streamline, Reflex y MFG Unlocker 2x preparados.
 - Presupuesto de streaming configurado en 3000 MiB.
-- Perfil de montón de shaders NVIDIA de 1024 MiB para el ejecutable de la variante, cuando se configura con `aurora-bridge.exe nvprofile`.
-- Tema visual azul cian para el panel de FPS y los menús del emulador.
-- Configuración preparada para DLSS 2x mediante Streamline y MFG Unlocker cuando esos componentes están presentes.
+- Tema visual AuroraBridge para el HUD de rendimiento.
+- Perfil NVIDIA de 1024 MiB aplicable con aurora-bridge.exe nvprofile.
 
-## Resultados de referencia
+## Instalación
 
-En una RTX 3060 Ti con 16 GB de RAM y la misma ruta de prueba, AuroraBridge registró 24,1 FPS reales frente a 20,7 FPS con la instalación de referencia. El mayor tirón del tramo comparable bajó de 438 ms a 235 ms. La entrada al mapa bajó de 4,16 s a 2,99 s en las ejecuciones comparadas.
+1. Extrae el paquete fuera de C:\Program Files.
+2. Abre Jugar-AuroraBridge.cmd con el Bloc de notas.
+3. Cambia LARP_GAME_DIR a la carpeta que contiene game_scarlett_master.exe.
+4. Ejecuta el archivo .cmd.
 
-Son mediciones de una sola máquina. El resultado depende de la GPU, el controlador, la caché de pipelines y la zona recorrida.
+El paquete no incluye el juego, partidas, cachés ni logs. La primera ejecución puede recompilar un shader de partículas y preparar pipelines.
 
-## Instalación limpia
+## Controles recomendados
 
-Este paquete no incluye el juego, partidas guardadas, cachés compiladas, shaders compilados ni logs de la máquina de desarrollo.
+La configuración incluida usa 1920x1080, límite de 30 FPS, DLSS y generación de frames 2x. Las opciones visuales se pueden cambiar desde F10 o desde data\7952987A\settings.ini.
 
-1. Extrae AuroraBridge en un SSD interno.
-2. Abre `Jugar-AuroraBridge.cmd` y cambia `LARP_GAME_DIR` por la carpeta de tu dump.
-3. Si quieres configurar el montón de shaders de NVIDIA para este ejecutable, ejecuta una vez `aurora-bridge.exe nvprofile` desde una consola normal.
-4. Ejecuta `Jugar-AuroraBridge.cmd`.
-
-La primera ejecución puede generar una caché local en las carpetas `cache`, `data`, `logs` y `runtime-temp`.
-
-## Créditos
-
-AuroraBridge conserva las licencias y créditos del proyecto upstream. Consulta `LICENSE`, `licenses`, `UPSTREAM-README.md` y `UPSTREAM-CHANGELOG.md`.
-
+Consulta UPSTREAM-README.md, UPSTREAM-CHANGELOG.md y LICENSE para los créditos y licencias.
